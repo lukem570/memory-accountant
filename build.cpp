@@ -1,16 +1,14 @@
 #include <cbuild/cbuild.hpp>
 
-int build() {
+int build(CBuild::Context context) {
     
     CBuild::Executable test(
+        context,
         "./test.cpp",
-        "main"
+        "test"
     );
 
-    test.linkLibrary("logutil");
-    test.linkDirectory("build/.cbuild/lib");
     test.includeDirectory("include");
-    test.includeDirectory("build/.cbuild/include");
     test.compile();
 
     return 0;

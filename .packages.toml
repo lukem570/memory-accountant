@@ -4,7 +4,9 @@
 [cbuild]
 link = 'https://github.com/lukem570/cbuild.git'
 version = '0.0.1'
+target = 'build'
 
 [logutil]
 link = 'https://github.com/lukem570/logger-util.git'
 version = '0.0.1'
+target = 'main'
