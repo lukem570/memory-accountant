@@ -5,6 +5,8 @@
 #include <unordered_map>
 #include <unordered_set>
 
+#include <logutil/logutil.hpp>
+
 #ifdef _WIN32
     #ifdef BUILD_MACCOUNT
         #define MACCOUNT_EXPORT __declspec(dllexport)
@@ -37,7 +39,7 @@ namespace ma {
                 }
 
                 for (auto& [ptr, record] : instance->memoryRecords) {
-                    printf("Memory not cleaned up: [%lx] %s\n", (size_t)ptr, record.alias.c_str());
+                    Logutil::error("Memory not cleaned up: [{}] {}", ptr, record.alias);
                 }
             }
 
@@ -48,7 +50,7 @@ namespace ma {
                 }
         
                 if (instance->memoryRecords.find(ptr) != instance->memoryRecords.end()) {
-                    printf("Record: '%s' already exists\n", alias.c_str());
+                    Logutil::warn("Record: '{}' already exists", alias);
                     return;
                 }
 
@@ -62,12 +64,12 @@ namespace ma {
                 }
 
                 if (instance->freedMemory.find(ptr) != instance->freedMemory.end()) {
-                    printf("Attempted double free at: '%lx'\n", (size_t)ptr);
+                    Logutil::fatal("Attempted double free at: [{}]", ptr);
                     return;
                 }
 
                 if (instance->memoryRecords.find(ptr) == instance->memoryRecords.end()) {
-                    printf("Attempted to delete untracked pointer at: '%lx'\n", (size_t)ptr);
+                    Logutil::fatal("Attempted to delete untracked pointer at: [{}]", ptr);
                     return;
                 }
 

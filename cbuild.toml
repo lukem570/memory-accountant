@@ -1,0 +1,6 @@
+[package]
+name="maccount"
+version="0.0.1"
+description="records memory allocations"
+include="include"
+link="logutil"

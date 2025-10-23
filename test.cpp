@@ -7,5 +7,6 @@ int main(void) {
     ma::track(memory, "int");
 
     ma::untrack(memory);
+    ma::untrack(memory);
     delete memory;
 }
